@@ -4,8 +4,8 @@
 class CopilotApi < Formula
   desc "Turn GitHub Copilot into an OpenAI/Anthropic-compatible API server"
   homepage "https://github.com/caozhiyuan/copilot-api"
-  url "https://registry.npmjs.org/@jeffreycao/copilot-api/-/copilot-api-2.3.1.tgz"
-  sha256 "72fff323711b49b89e86cd028751db49577b60c0443c650d9568ab9810929470"
+  url "https://registry.npmjs.org/@jeffreycao/copilot-api/-/copilot-api-2.8.4.tgz"
+  sha256 "c52214cb799248c9f2aa706b05afbb1145f2dab035983da34481c532d0f4648c"
   license "MIT"
 
   livecheck do
