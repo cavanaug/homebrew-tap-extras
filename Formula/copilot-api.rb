@@ -4,8 +4,8 @@
 class CopilotApi < Formula
   desc "Turn GitHub Copilot into an OpenAI/Anthropic-compatible API server"
   homepage "https://github.com/caozhiyuan/copilot-api"
-  url "https://registry.npmjs.org/@jeffreycao/copilot-api/-/copilot-api-2.8.4.tgz"
-  sha256 "c52214cb799248c9f2aa706b05afbb1145f2dab035983da34481c532d0f4648c"
+  url "https://registry.npmjs.org/@jeffreycao/copilot-api/-/copilot-api-2.9.26.tgz"
+  sha256 "948429538b6b2d627f380b9a443dd21ec1320e75fed000c080039e98315138b1"
   license "MIT"
 
   livecheck do
@@ -38,17 +38,17 @@ class CopilotApi < Formula
     EOS
   end
 
-  def post_install
+  post_install_steps do
     # Restart the user systemd service only if it is both enabled and currently running,
     # so the new binary is picked up without affecting stopped or disabled installs.
-    if OS.linux?
-      enabled = quiet_system "systemctl", "--user", "is-enabled", "--quiet", "copilot-api"
-      active  = quiet_system "systemctl", "--user", "is-active",  "--quiet", "copilot-api"
-      if enabled && active
-        ohai "Restarting copilot-api user service..."
-        system "systemctl", "--user", "restart", "copilot-api"
-      end
-    end
+    run "/bin/sh", args: ["-c", <<~EOS], print_stdout: true
+      if [ "$(uname -s)" = Linux ] && \
+         systemctl --user is-enabled --quiet copilot-api 2>/dev/null && \
+         systemctl --user is-active --quiet copilot-api 2>/dev/null; then
+          echo "Restarting copilot-api user service..."
+          systemctl --user restart copilot-api
+      fi
+    EOS
   end
 
   test do

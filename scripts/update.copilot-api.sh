@@ -55,7 +55,13 @@ fi
 
 TARBALL="https://registry.npmjs.org/@jeffreycao/copilot-api/-/copilot-api-${LATEST}.tgz"
 echo "Computing sha256 for ${TARBALL} ..."
-SHA256=$(curl -fsSL "$TARBALL" | shasum -a 256 | awk '{print $1}')
+SHA256=$(curl -fsSL "$TARBALL" | python3 -c '
+import hashlib, sys
+digest = hashlib.sha256()
+for chunk in iter(lambda: sys.stdin.buffer.read(65536), b""):
+    digest.update(chunk)
+print(digest.hexdigest())
+')
 
 sed -i.bak \
   -e "s|/copilot-api-[0-9][0-9.]*\.tgz|/copilot-api-${LATEST}.tgz|" \
